@@ -1,0 +1,958 @@
+<!DOCTYPE html "-//W3C//DTD XHTML 1.0 Strict//DE" 
+	  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<html xmlns="http://www.w3.org/1999/xhtml" lang="de">
+	<title>Zahlen suchen im Farbquadrat</title>
+	<meta charset="utf-8"/>
+	<!-- © 2019 sfs-witikon.ch, SKI Sir Kurtchen Informatics -->
+	<style>
+		.q1 {
+			border: 		 1px solid black; 
+			border-collapse: collapse;
+			text-align: 	 center;
+			font-weight:	 bold;
+		}
+		
+		.q {
+			border: 		 0px solid black; 
+			border-collapse: collapse;
+			padding:		 0;
+			text-align: 	 center;
+			font-family: 	 Helvetica, Century Gothic, Arial, sans-serif;
+			font-weight:	 bold;
+		}
+		
+		p {
+			margin: 		0.5em 0;
+			vertical-align: middle;
+			line-height: 	1.0;
+		}
+	
+		td.italic {
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+		
+		td.normal {
+			font-weight: 	400;
+			font-style: 	normal;
+		}
+		
+		.f0 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	normal;
+		}
+		
+		.f1 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+		
+		.f2 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	italic;
+		}
+		
+		.f3 {
+			font-family: 	Georgia, "Times New Roman", Times, serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+				
+		.f4 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	normal;
+		}
+		
+		.f5 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+		
+		.f6 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	normal;
+			font-style: 	italic;
+		}
+		
+		.f7 {
+			font-family: 	Arial, Helvetica, sans-serif;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	italic;
+		}
+			
+		.f8 {
+			font-family: 	"Brush Script MT", cursive;
+			margin:			0;
+			font-weight: 	bold;
+			font-style: 	normal;
+		}
+		
+	</style>
+	<script>
+		function maxnn(){
+			var t;
+			console.log("maxnn();");
+			w  = window.innerWidth - 150;
+			h  = window.innerHeight;
+			qs = Math.min(w, h) - 30;
+			nq = Math.max(Math.floor(qs/25), 3);
+			n2 = Math.max(Math.min(nq * nq, 400), 5);
+			n3 = Math.min(100, n2);
+			t  = "Window = " + w + " x " + h + " -> " + nq + "²" + " -> " + n1 + "..." + n2 + " (n3 = " + n3 + ")"; 
+			console.log(t);
+		}
+		
+		function qsize(x){
+			/*console.log("qsize(" + n3 + "); q3 = " + q3 + ";");*/
+			n3 = Number(x);
+			q1 = Math.ceil(Math.sqrt(n3));
+			q2 = Math.floor(Math.sqrt(2*n3));
+			q3 = Math.floor(Math.sqrt(1.5*n3)+0.5);
+			q3 = Math.max(Math.min(q3,q2),q1);
+			q4 = q3 + 1;
+			listqq(q1, q2, q3);
+			titeln3();
+		}
+		/***/
+		function listnn(a1, a2, a3){
+			var t  = "listnn(" + a1 + ", " + a2 + ", " + a3 + ");"; console.log(t);
+			var x1 = Number(a1), x2 = Number(a2), x3 = Number(a3);
+			var text = "";
+			
+			for (i = x1; i <= x2; i++) {
+				text += '<option value="' + i +'"';
+				if (i == x3) {
+					text += ' selected="selected"'};
+				text += '>' + i + '</option>';
+			};
+			document.getElementById("nn").innerHTML = text;
+			titeln3();
+		}
+		/***/
+		
+		function listqq(a1, a2, a3){
+			var t  = "n3 = " + n3 + "; listqq(" + a1 + ", " + a2 + ", " + a3 + ");"; console.log(t);
+			var x1 = Number(a1), x2 = Number(a2), x3 = Number(a3), i;
+			var text = "";
+			
+			for (i = x1; i <= x2; i++) {
+				text += '<option value="' + i +'"';
+				if (i == x3) {
+					text += ' selected="selected"'};
+				text += '>' + i + '&times;' + i + '</option>';
+			};
+			document.getElementById("qq").innerHTML = text;
+			/* console.log("listqq(" + x1 + ", " + x2 + ", " + x3 + ");"); */
+		}
+		
+		function titeln3(){
+			document.getElementById("titeln3").innerHTML = n3;
+		}
+		
+		function setn3q3(r3){
+			var t;
+			q3 = Number(r3);
+			t  = "setn3q3(" + r3 + "); n3 = " + n3 + "; q3 = " + q3 + ";"; console.log(t);
+		}
+		
+		function update_timer(n1){
+			var n1, t1, t2, t3, t4, t5, t6, t12, t34, t56, tt2, cx;
+			var t = "update_timer(" + n1 + ");"; console.log(t);
+			
+			document.getElementById("comment").innerHTML = "";
+			
+			tt2 = new Date();
+			tt2 = (tt2.getTime() - tt0)/1000; 
+			tt2 = Math.floor(tt2 + 0.5);
+			t12 = Math.floor(tt2/3600);
+			t34 = Math.floor(tt2/60) % 60;
+			t56 = tt2 % 60;
+			
+			t1 = Math.floor(t12/10); t2 = t12 % 10;
+			t3 = Math.floor(t34/10); t4 = t34 % 10;
+			t5 = Math.floor(t56/10); t6 = t56 % 10;
+			tt1 = "&thinsp;" + t1 + t2 + ":" + t3 + t4 + ":" + t5 + t6 + "&thinsp;";
+			document.getElementById("timer").innerHTML = tt1;
+		}
+		
+		function check(n){
+				/* check for correct sequence; check for finished; beep if in error */
+			var n, nx = n, t;
+			var t = "check(" + nx + "); nnext=" + nnext + "; n3=" + n3; console.log(t);
+			
+			if (nx == nnext){						/* next number clicked ok */
+				update_timer(nx);
+				nnext++;
+				t = "&nbsp;" + nnext + "&nbsp;"; 	/* update "next number" */
+				document.getElementById("nextn").innerHTML = t;
+				
+				if (nx < n3){						/* ok, but not finished yet */
+					return;
+				}
+				else if (nx == n3){	 				/* ok, and finished */
+					dingdong("finish");
+					congrat();
+					t = "&thinsp; &nbsp; &thinsp;"; /* clear "next number" */
+					document.getElementById("nextn").innerHTML = t;
+					return;
+				}
+			}
+			else if(nx == nnext-1 | nnext > n3){
+				return;			/* ignore any more clicks on same previous number (without beep) */
+			}
+						
+			dingdong("CG");		/* number clicked is out of sequence -> signal error melody and continue */
+		}
+		
+		function dingdong(melody) {
+			var melody;
+			var t;
+			var x = document.createElement("AUDIO");
+			
+			if (x.canPlayType("audio/mpeg")) {
+				t = "images/" + melody + ".mp3";
+				x.setAttribute("src",t);
+			} else {
+				t = "images/" + melody + ".mid";
+				x.setAttribute("src",t);
+			}
+			
+			x.setAttribute("autoplay", "autoplay");
+			document.body.appendChild(x);
+			console.log("dingdong(" + melody + ");");
+		}
+	
+		function congrat(){
+			var t = "congrat();"; console.log(t);
+			var tt2, tt3, tt4, t12, t34, t56, t56000;
+			tt3 = new Date();
+			tt3 = tt3.getTime() - tt0; 		/* ms */
+			tt4 = tt3;						/* ms */
+			tt2 = tt3 / 1000;				/* sec */
+			tt2 = tt2.toFixed(3);			/* sec.000 */
+			/*tt2 = Math.floor(tt2 + 0.5); 	 sec integer */
+
+			t12 = Math.floor(tt2/3600); 	/* h */
+			t34 = Math.floor(tt2/60) % 60; 	/* min */
+			t56 = tt2 - 3600 * t12 - 60 * t34; /* sec.000 */
+			t56000 = (tt4 - 3600000 * t12 - 60000 * t34)/1000; /* sec.000 */
+			t56000 = t56000.toFixed(3);
+			tt4 = tt4 / (1000 * n3); 		/* sec per number */
+			tt4 = tt4.toFixed(3);
+			
+			t  = "BRAVO! Du hast es geschafft und alle Zahlen von 1 bis " + n3 + " gefunden.<br />Zeit: ";
+			if (t56000 < 0) {t56000 += 60; t34 -= 1;}
+			if (t34 < 0) {t34 += 60; t12 -= 1;}
+			if (t12 > 0) {t += t12 + "h"}
+			if (t12 > 0 || t34 > 0) {t += t34 + "&prime;"}
+			t += t56000 + '&Prime;, &#x2300; ' + tt4 + "&Prime; pro Zahl";
+			document.getElementById("comment2").innerHTML = t;
+		}
+		
+		function qnew(){
+			var t = '<p style="font-size:16px; font-weight:normal; text-align:center;">' +
+					'F&uuml;r ein neues Zahlenquadrat bei Bedarf Anzahl Zahlen w&auml;hlen ' +
+					'und/oder Quadratgr&ouml;sse.<br />' +
+					'Dann wieder auf Start dr&uuml;cken.</p>';
+			document.getElementById("comment2").innerHTML = "";
+			document.getElementById("quad").innerHTML = t;
+			nn = 1; nnext = 1;
+			document.getElementById("nextn").innerHTML = "&nbsp;" + nn + "&nbsp;";
+			t = "";
+			document.getElementById("comment").innerHTML = t;
+			hint_on = false;
+			/*
+			t = "Neustart bei Feld 1 (gleiches Quadrat)";
+			document.getElementById("comment").innerHTML = t;
+			*/
+		}
+		
+		function hint(nn){
+			var nn;
+			var t = "hint(" + nn + "); hint_on=" + hint_on; console.log(t);
+			var w = [];
+			
+			if (hint_on){
+				w[1] = 45;
+				w[2] = 2 * w[1];
+				if (nn > n3 || nn == undefined) {return;}		
+			
+				t  = '<table class="q" style="width:' + w[qw[nn]] + 'px; height:' + w[qh[nn]] + 'px;">';
+				t += '<tr class="q" style="height:' + w[qh[nn]] + 'px;">';
+				t += '<td class="f' + font[nn] + '" style="width:'  + w[qw[nn]] + 'px; height:' + w[qh[nn]] + 'px;';
+				t += ' background-color:rgb(' + bcolor[nn] + '); color:rgb(' + color[nn] + ');"';
+				t += ' value="' + nn + '">' + nn + '</td>';
+				t += '<tr class="q"><td style="text-align:center; font-weight: 400; font-size: 60%;">';
+				t += 'B&thinsp;' + qw[nn] + '&thinsp;&times;&thinsp;H&thinsp;' + qh[nn] + '</td></tr></table>';
+				console.log(t);
+				document.getElementById("comment").innerHTML = t;
+			}
+		}
+		
+		function clear_a1(){
+			var i, k = q3 * (q3 + 1);
+			var q4 = q3 + 1; 
+			for (i=0; i<q4; i++) {a[i+k] = a[i] = 1;
+			}
+			
+			for (i=q4; i<=k; i+=q4) {a[i] = 1}
+		}
+		
+		function clear_a(){	/* q4+1...topp (e.g. 7...35) */
+			var i, j, k = 0;
+			var q4 = q3 + 1;
+			var m  = q4 * q4 - 1;
+			var t;
+			
+			for (i=q4; i<m; i+=q4) { /* 6, 12, 18, 24, 30 */
+				for (j=i+q3; j>i; j--) {a[j] = 0;}
+			}
+		}
+
+		function empty(){
+			var i, z = 0;
+			
+			for (i=q3+2; i<=topp; i++) {if (a[i] == 0) {z++;}}
+			return z;
+		}
+		
+		function pos_n(n){
+			var n1 = Number(n);
+			z = 0;
+			
+			for (i=q5; i<=topp; i++) {
+				if (a[i] == 0){
+					z++;
+					if (z == n1){return i;}
+				}
+			}
+		}
+		
+		function restartq(){
+			var tt1;
+			
+			nnext = 1;
+			
+			tt0 = new Date();
+			tt0 = Number(tt0.getTime());
+		
+			tt1 = "00:00:00";
+			document.getElementById("timer").innerHTML = tt1;
+			
+			nn = 1; nnext = 1;
+			t = "&nbsp;" + nnext + "&nbsp;"; 	/* update "next number" */
+			document.getElementById("nextn").innerHTML = t;
+			t = "";
+			document.getElementById("comment").innerHTML = t;
+			document.getElementById("comment2").innerHTML = t;
+			/*hint_on = true;*/
+		}
+		
+		function print_color_square(p4, p3, p2, p1){
+			var i, j, k, n, m;
+			var w1 = cellpt, w2 = 2*cellpt, pad05 = Math.floor(cellpt/4);
+
+			var td = new Array(5), bu = new Array(5);
+			
+			td[0] = '<td class="f';
+			td[1] = '" style="width:' + w1 + 'px; height:' + w1 + 'px;'; 						/* 1x1 */
+			td[2] = '" colspan="2" style="width:' + w2 + 'px; height:' + w1 + 'px;'; 			/* 2x1 */
+			td[3] = '" rowspan="2" style="width:' + w1 + 'px; height:' + w2 + 'px;'; 			/* 1x2 */
+			td[4] = '" colspan="2" rowspan="2" style="width:' + w2 + 'px; height:' + w2 + 'px;'; /* 2x2 */
+			
+			bu[1] = 'width:' + w1 + 'px; height:' + w1 + 'px'; 								/* 1x1 */
+			bu[2] = 'width:' + w2 + 'px; height:' + w1 + 'px'; 								/* 2x1 */
+			bu[3] = 'width:' + w1 + 'px; height:' + w2 + 'px'; 								/* 1x2 */
+			bu[4] = 'width:' + w2 + 'px; height:' + w2 + 'px'; 								/* 2x2 */
+															/* to be followed by: */
+			var td_0fs = ' font-size:'; 
+			var td_1bc = '; background-color:rgb(';  		/* = bcolor[m] = 80,90,100 */
+			var td_2c  = '); color:rgb(';					/* = color[m] = 255,255,255 */
+			var td_3va = ');" value="';						/* = n = 999 */
+			var td_4id = '" id="c';							/* = n = 999 */
+			var td_5in = '">';								/* = n = 999 */
+			var td_6x  = '</td>';
+			
+			//var n1, cx;
+			var bu_0cl = '<button type="button" size="3" onmousedown="check(this.value)" class="f'; /* td[k], k=0...8 */
+			var bu_1id = '" id="b';									/* 999 */
+			var bu_2va = '" value="';								/* 999 */
+			var bu_3bc = '" style="background-color:rgb(';			/* bcolor[n] = 50, 150, 100 */
+			var bu_4c  = '); color:rgb(';							/* color[n] = 255,255,255 */
+			var bu_5fs = '); font-size:';
+			var	bu_6h  = '; height:100%';
+			var	bu_7w  = '; width:100%';
+			var	bu_8x  = '; margin:0; padding:0; border:0; cursor:pointer; text-align:center;">';
+			var	bu_9y  = '</button>';
+			
+			
+			for (i=p4; i>0; i--){ /* 2x2 */
+				k = b4[i];
+				b[k] = 4; b[k+1] = -4; b[k+q4] = -5; b[k+q5] = -6;
+			}
+			for (i=p3; i>0; i--){ /* 1x2 */
+				k = b3[i];
+				b[k] = 3; b[k+q4] = -3;
+			}
+			for (i=p2; i>0; i--){ /* 2x1 */
+				k = b2[i];
+				b[k] = 2; b[k+1] = -2;
+			}
+			for (i=p1; i>0; i--){ /* 1x1 */
+				k = b1[i];
+				b[k] = 1;
+			}
+			
+			t = '<table class="q" style="width:'  + (cellpt*q3+q4) + 'px; ' +
+										'height:' + (cellpt*q3+q4) + 'px;">';
+			n = 0;
+			
+			for (i = q4; i < topp; i+=q4){
+				t += '<tr class="q" style="height:' + cellpt + 'px;">';
+				for (j = i+1; j < i+q4; j++){
+					k = b[j];
+					if (k>0) {
+						n++; m = c[n];
+						
+						switch (k) {
+							case 1: qw[m] = qh[m] = 1;	  break;
+							case 2: qw[m] = 2; qh[m] = 1; break;
+							case 3: qw[m] = 1; qh[m] = 2; break;
+							case 4: qw[m] = qh[m] = 2;	  break;
+						}
+						
+						t += td[0]  + font[m] + td[k] + 
+							 td_0fs + fontsize + 
+							 td_1bc + bcolor[m] + 
+							 td_2c  + color[m] + 
+							 td_3va + m +
+							 td_4id + m + 
+							 td_5in + 
+							 bu_0cl + font[m] + 
+							 bu_1id + m + 
+							 bu_2va + m +
+							 bu_3bc + bcolor[m] + 
+							 bu_4c  + color[m] +
+							 bu_5fs + fontsize + "; " + bu[k] +
+							 bu_8x  + m + 
+							 bu_9y  + 
+							 td_6x; 
+									 
+							/* window.alert(t); */
+					}
+				}
+				t += '</tr>';
+			}
+			t += '</table>';
+			
+			document.getElementById("quad").innerHTML = t;
+			console.log(t);
+			
+			tt0 = new Date();
+			tt0 = Number(tt0.getTime());		
+			tt1 = "00:00:00";
+			document.getElementById("timer").innerHTML = tt1;
+			document.getElementById("comment2").innerHTML = "";
+			
+			nnext = 1;
+			
+			t = "&nbsp;" + nnext + "&nbsp;"; 	/* update "next number" */
+			document.getElementById("nextn").innerHTML = t;
+			hint_on = true;
+		}
+		
+		function buildq(text){
+			/*window.alert("buildq(); [" + document.getElementById("start").innerHTML + "]");*/
+			/* qs: min(window width, height) for max square side in px */
+			/* n3: # numbers */
+			/* q3: full square is q3 x q3 */
+			
+			var h, i, j, k, s,
+				 p, p0, p1, p2, p3, p4, p04;
+				 
+			series  = n3; 
+			square  = q3;	   /* q3: table width & height in cells */
+			sq		= q3 * q3; /* sq: total # of table cells */
+			q4		= q3 + 1;  /* q4: table side + 1 (for ease of use only) */
+			q5		= q3 + 2;  /* q5: first valid cell */
+			
+			t = "";
+			
+			/*  	 -   1    2      3      4  5   6     7     8  */			
+			var d = [0, -1, -q3-2, -q3-1, -q3, 1, q3+2, q3+1, q3];
+			
+			cellpt  = Math.min(Math.floor((qs-36)/q3),100), /* cell size in px */
+			cell2pt = 2 * cellpt;	
+			topp    = q4 * q4 - 1; /* last cell number (bottom right) */
+			
+			a[q4*q5] = a[0] = 1; 
+			b[0]  = 0;
+			b4[0] = 0;
+			b3[0] = 0;
+			b2[0] = 0;
+			b1[0] = 0;
+			
+			console.log(text + ": n3 = " + n3 + "; q3 = " + q3 + ";");
+						
+			/* document.getElementById("myObject").type = "submit", "hidden" */
+			/* document.getElementById("myObject").style.backgroundColor = "rgb( , , )", 
+														.color = "rgb( , , )", 
+														.fontStyle = "italic", 
+														.fontWeight = "bold" */
+/* 
+ a[*] =						e.g. for q3 = 5
+	  0._1__2__3__4__5. 6
+	  6| 7  8  9 10 11|12
+	 12|13 14 15 16 17|18
+	 18|19 20 21 22 23|24
+	 24|25 26 27 28 29|30	 
+	 30.31_32_33_34_35.36
+    36 37 38 39 40 41 42 
+
+	all differences up and down, diagonal, left and right:
+	  d.2 d.3 d.4
+	     \ | /
+   d.1 -- • -- d.5
+        / | \
+	  d.8 d.7 d.6
+*/
+
+/* find out how many 2x2 (# p4), 2x1 (# p2), 1x2 (# p3) squares will fit */
+	/* sq = total # of unit (1x1) cells; series = # of numbers to be filled into sq */
+	p = sq - series; /* p = # of unit cells left for bigger (2x2, 2x1, 1x2) cells */
+
+/* roughly make p4 : p3 : p2 = 1/3 : 1/3 : 1/3 */
+	p4 = Math.floor((p + 2) / 5); 	/* 2x2 cells occupy 3 more unit cells each */
+									/* 1x2 and 2x1 cells occupy 1 more unit cell each */
+	clear_a1(); 	/* blocking table border */
+	clear_a();  	/* clearing (inner) table */
+
+loop: {
+while (true){	/* this while loop is for retry possibility only; will quit by "break;" */
+	
+	xretry = false;
+	p0 = p - 3 * p4;				/* make p4 2x2 cells */
+	p3 = Math.floor(p0 / 2);		/* make p3 1x2 cells */
+	p2 = p0 - p3;					/* make p2 2x1 cells */
+	p1 = sq - 4*p4 - 2*p3 - 2*p2; 	/* make p1 1x1 cells */
+	p04 = p4;						/* possibility for one retry */
+	
+	b4[0] = p4; 
+	b3[0] = p3; 
+	b2[0] = p2; 
+	b1[0] = p1; 
+	
+	t = p4 + " 2x2, " + p3 + " 1x2, " + p2 + " 2x1, " + p1 + " 1x1"; console.log(t);
+	/*alert(t);*/
+	/* remember which number starts in top left cell i */
+	for (i=q5; i<=topp; i++) {b[i] = 0;}
+	
+	clear_a();
+	/* define top left positions of 2x2 squares */
+	/* for (i=q5; i<=topp; i++) {b4[i] = 0;} /* remember top left position of 2x2 cells */
+	
+	/* first stopping bottom and right edges */
+	for (i=sq+q4; i<=topp; i++)   {a[i] = 1;} /* 2x2 cell cannot start in bottom row */
+	for (i=q3+q4; i<=topp; i+=q4) {a[i] = 1;} /* 2x2 cell cannot start in right column */
+	
+	for (nsq=1; nsq<=p4; nsq++) {
+		z = empty();
+		if (z == 0){
+			i = p4 - nsq + 1;
+			t = i + " out of " + p4 + " 2x2 cells cannot be placed - giving up - will stop...";
+				console.log(t); 
+			if (b04 <= 0) {return;}
+			
+			b04 = 0;
+			t = i + " out of " + p4 + " 2x2 cells cannot be placed - will retry...";
+			console.log(t);
+			
+			xretry = true;
+			break;
+		}
+		
+		k = Math.floor(Math.random() * z) + 1;		
+		
+		h = pos_n(k);
+		b4[nsq] = h;
+		a[h] = 1; /* blocking this cell plus 8 surrounding cells for position of next 2x2 cells */
+		for (i=1; i<9; i++) {a[h + d[i]] = 1;}
+	}
+	
+	if (xretry) {continue;}	
+	
+	b4[0] = p4; /* b4[0] = # of 2x2 cells (positions remembered in b4[*]) */
+	t = p4 + " 2x2:"; 
+	for (i=1; i<=p4; i++) {t += " " + b4[i];}; if (p4 == 0) {t += " -";}; console.log(t);
+	
+	/* 2x2 distribution finished */
+	
+	clear_a();											
+	
+	/* next, prepare for left positions of 2x1 cells */
+	for (i=q5; i<=topp; i++) {b2[i] = 0;}
+	
+	/* first blocking right edge cells */
+	for (i=q3+q4; i<=topp; i+=q4) {a[i] = 1;} /* 2x1 cell can must not start in right column */
+	
+	/* then blocking 2x2 cells and their left neighbor cells */
+	for (i=1; i<=p4; i++){
+		j = b4[i];
+		a[j+q3] = a[j+q4] = a[j+q5] = a[j-1] = a[j+1] = a[j] = 1;
+	}
+	
+	for (nsq=1; nsq<=p2; nsq++) {
+		z = empty();
+		if (z == 0){
+			i = p2 - nsq + 1;
+			if (p2 + p3 > 2){
+				t = i + " out of " + p2 + " 2x1 cells cannot be placed - will retry with one more 2x2 ...";
+				console.log(t);
+				p4++; /* so, try with one more 2x2 cell */
+				xretry = true;
+				break;
+			}
+			if (p04 > 0){
+				t = i + " out of " + p2 + " 2x1 cells cannot be placed - will retry with one 2x2 less ...";
+				console.log(t);
+				p4  = p04 - 1; /* so, try with one 2x2 cell less */
+				p04 = 0;
+				xretry = true;
+				break;
+			}
+			t = i + " out of " + p2 + " 2x1 cells cannot be placed - stop";
+			console.log(t);
+			
+			t = "Die Zufallspositionierung der Felder " + p4 + "mal 2&times;2, " + p2  + "mal 2&times;1, " +
+				 p3 + "mal 1&times;2, " + p1 + "mal 1&times;1 ist misslungen. " +
+				 "Bitte mit &laquo;Start&raquo; nochmals versuchen.<br />" +
+				 "Falls sich diese Fehlermeldung wiederholt, " +
+				 "<kbd>F5</kbd> (Refresh) dr&uuml;cken, um das Programm neu zu starten." +
+				 "<br />(F&uuml;r IT-Insider: zuvor mit <kbd>CTRL</kbd> <kbd>SHIFT</kbd> <kbd>K</kbd>) " +
+				 "das JavaScript-Konsole-Log &ouml;ffnen, kopieren und an sfs-witikon(&auml;t)bluewin.ch senden " + 
+				 'mit dem Vermerk "Zahlenquadrat: Fehler". Danke.)';
+			document.getElementById("quad").innerHTML = t;
+			
+			return;
+		}
+		
+		k = Math.floor(Math.random() * z) + 1;
+		h = pos_n(k);
+		b2[nsq] = h;
+		a[h+1] = a[h-1] = a[h] = 1; /* blocking 2x1 plus its left neighbor cell */
+	}
+	
+	if (xretry) {continue;}	
+	
+	b2[0] = p2; /* remember # of 2x1 cells */
+	
+	t = p2 + " 2x1:";
+	for (i=1; i<=p2; i++) {t += " " + b2[i];}; if (p2 == 0) {t += " -";}; console.log(t);
+	
+	/* 2x1 distribution finished */
+	
+	clear_a();
+	
+	/* next, define top positions of 1x2 cells */
+	for (i=q5; i<=topp; i++) {b3[i] = 0;}
+	
+	/* first, blocking bottom edge cells */
+	for (i=sq+q4; i<=topp; i++) {a[i] = 1;} 
+	
+	
+	/* next, stopping 2x2 cells and their 2 top neighbor cells (6 unit cells at all) */
+	for (i=1; i<=p4; i++){
+		j = b4[i];
+		a[j-q4] = a[j-q3] = a[j+q4] = a[j+q5] = a[j+1] = a[j] = 1;
+	}
+	
+	/* next, stopping 2x1 cells and their top cells (4 unit cells at all) */
+	for (i=1; i<=p2; i++){
+		j = b2[i];
+		a[j-q4] = a[j-q3] = a[j+1] = a[j] = 1;
+	}
+	
+	for (nsq=1; nsq<=p3; nsq++) {
+		z = empty();
+		if (z == 0){
+			i = p3 - nsq + 1;
+			if (p2 + p3 > 2){
+				t = i + " out of " + p3 + " 1x2 cells cannot be placed - will retry...";
+				console.log(t);
+				p4++;
+				xretry = true;
+				break;
+			}
+			if (p04 > 0){
+				t = i + " out of " + p3 + " 1x2 cells cannot be placed - will retry...";
+				console.log(t);
+				p4  = p04 - 1;
+				p04 = 0;
+				xretry = true;
+				break;
+			}
+			t = i + " out of " + p2 + " 2x1 cells cannot be placed - stop";
+			console.log(t);
+			/*document.getElementById("quad").innerHTML = t;*/
+			return; /* exit function */
+		}
+		
+		k = Math.floor(Math.random() * z) + 1;
+		h = pos_n(k);
+		b3[nsq] = h;
+		a[h-q4] = a[h+q4] = a[h] = 1; /* blocking 1x2 plus top cell */
+	}
+	
+	if (xretry) {continue;}
+	
+	b3[0] = p3;
+	
+	t = p3 + " 1x2:";
+	for (i=1; i<=p3; i++) {t += " " + b3[i];}; if (p3 == 0) {t += " -";}; console.log(t);
+	
+	/* 1x2 distribution finished */
+	
+	/* at last, fill in 1x1 cells */
+	clear_a();
+	
+	/* blocking 2x2's */
+	for (i=1; i<=p4; i++){
+		j = b4[i];
+		a[j+q4] = a[j+q5] = a[j+1] = a[j] = 1;
+	}
+	
+	/* blocking 1x2's */
+	for (i=1; i<=p2; i++){
+		j = b2[i];
+		a[j+1] = a[j] = 1;
+	}
+	
+	/* blocking 2x1's */
+	for (i=1; i<=p3; i++){
+		j = b3[i];
+		a[j+q4] = a[j] = 1;
+	}
+	
+	/* now, all free a[] will be used for 1x1's */
+	/* define positions of 1x1 cells */
+	b1[0] = 0;
+	n = 0;
+	
+	for (i=q5; i<=topp; i++) {b1[i] = 0;}
+	
+	for (i=q5; i<=topp; i++) {
+		if (!a[i]) {n++; b1[n] = i;}
+	}
+	
+	b1[0] = p1;
+	
+	t = p1 + " 1x1:"; 
+	for (i=1; i<=p1; i++) {t += " " + b1[i];}; if (p1 == 0) {t += " -";}; console.log(t);
+	
+	/* all 2x2, 1x2, 2x1, 1x1 cells distributed, so get out of while loop */
+	break loop;
+  }
+ }
+	
+	/* e.g. window.location.href='TTT.php' */
+	
+	fontsize = Math.floor(cellpt * 0.50) + "px";
+	document.getElementById("quad").style.fontSize = fontsize;
+	
+	/* randomizing numbers 1 thru series into c[*] */
+	for (i=1; i<=series; i++) {cx[i] = false;}
+	
+	for (j=1; j<=series; j++) {
+		k = Math.floor(Math.random() * (series-j+1)) + 1;
+		m = 0;
+		for (i=1; i<=series; i++) {
+			if (!cx[i]) {m++}
+			if (m == k) {break;}
+		}
+		c[j] = i; cx[i] = true;
+	}
+	
+	/* define colors and background colors per number */
+	for (i=1; i<=series; i++){
+		bcr[i] = Math.floor(Math.random()*256); /* 0...255 */
+		bcg[i] = Math.floor(Math.random()*256);
+		bcb[i] = Math.floor(Math.random()*256);
+		font[i] = Math.floor(Math.random()*9);
+		
+		if (bcr[i] > 127){cr[i] =  0} else {cr[i] = 255}
+		if (bcg[i] > 127){cg[i] =  0} else {cg[i] = 255}
+		if (bcb[i] > 127){cb[i] =  0} else {cb[i] = 255}
+		
+		if (cr[i] == 255 && cg[i] == 0 && cb[i] == 255) {cr[i] = cb[i] = 135;}
+		else if ((cr[i] + cg[i] + cb[i] == 510) && (Math.max(cr[i], cg[i], cb[i]) <= 180)) {cr[i] = cg[i] = cb[i] = 255;}
+		else if ((cr[i] + cg[i] + cb[i] == 255) && (Math.min(cr[i], cg[i], cb[i]) >= 75))  {cr[i] = cg[i] = cb[i] = 0;}
+		
+		bcolor[i] = bcr[i] + "," + bcg[i] + "," + bcb[i];
+		color[i]  =  cr[i] + "," +  cg[i] + "," +  cb[i];
+	}
+	
+	print_color_square(p4, p3, p2, p1);
+	document.getElementById("comment").innerHTML = "";
+	}
+/*===============================================================================================*/
+		
+		var n1 =  5, n2 = 300, n3 = 100;
+		var q1 = 10, q2 =  14, q3 =  12, q4  = 13, q5 = 14;
+		var w, h, qs, nq, topp, series, p, p0, p1, p2, p3, p4, p04, z, nsq;
+		var nn, tt0, tt1;
+		var nnext = 0;
+		var cellpt, cell2pt;
+		var xretry = false;
+		var hint_on = false;
+		var t  = "";
+		var a  = [];  
+		var b  = []; 
+		var b4 = [];
+		var b3 = [];
+		var b2 = [];
+		var b1 = [];
+		var c  = []; 
+		var cx = [];
+		var qw = []; /* cell width (1 or 2) */
+		var qh = []; /* cell height (1 or 2) */
+		var fontsize;
+		var bcolor = []; 
+		var color = []; /* 80,90,100 */
+		var font = [];  /* font-family style: class=f0 ... f13 */
+						/* adjust for black/white switch: */
+		var contrast  = 128,			 /* from bottom */
+			contrastx = 256 - contrast;  /* from top */
+		var test = false;
+		
+		var bcr = [], bcg = [], bcb = [], /* background color r, g, b per number */
+			 cr = [],  cg = [],  cb = []; /* color r, g, b per number */
+		
+		maxnn();
+		
+		</script>
+	</head>
+	
+	<body>
+	<table style="width:100%; border:0px solid black; border-collapse:collapse;">
+		<tr>
+			<td style="width:150px; border:0px solid black; margin:0; vertical-align:top;">
+				<p style="font-size: 120%; font-weight: bold; color: blue; text-align: center; margin: 2.5em 0 0.5em 0;">1—<span id="titeln3"></span></p>
+				<label>Anzahl Zahlen:
+				<div style="border: 1px;">
+				<select id="nn" name="nn" style="border: 0;" width="5" onchange="qsize(this.value)">
+				</select>
+				</div>
+				</label>
+				<script>listnn(n1,n2,n3); titeln3(); setn3q3(q3);</script>
+				
+				<label>Quadratgrösse:
+				<div style="border: 1px;">
+				<select id="qq" name="qq" style="border: 0;" width="5" onchange="setn3q3(this.value)">
+				</select>
+				</div>
+				</label>
+				<script>listqq(q1, q2, q3)</script>
+				
+				<p id="start"><input type="submit" value="Start" onclick="buildq(this.value)" /></p>
+				<p id="timer" style="text-align:center; background-color:#00aaff; color:#ffffff; width:75px; height:20px;
+					font-weight: bold; font-size: 100%; outline-style: outset; outline-color: #cc33ff #99ccff; border-width: 1mm;" title="Timer hh:mm:ss">
+					00:00:00</p>
+				<p>nächste Zahl: 
+				<span id="nextn" style="border:1px solid black; width:2em; font-weight:bold;">&nbsp; &nbsp;</span></p>
+				<p style="margin-top: 1em;">
+				<input type="submit" value="Neustart bei 1" onclick="restartq()" />
+				<input type="submit" value="neues Quadrat" onclick="qnew()" title="Anweisung f&uuml;r neues Quadrat; altes Quadrat verschwindet" />
+				</p>
+				<p>
+				<input type="submit" value="Tipp" onclick="hint(nnext)" title="zeigt n&auml;chste Zahl farbig" />
+				</p>
+				<p id="comment" class="normal" style="font-weight: 400;"></p>
+			</td>				
+			<td style="font-size: 100%; font-weight: bold; margin: 0; vertical-align: top;">
+			<div id="quad">
+			<p style="margin: 0;">
+			<h1 style="margin-top:0;">Zahlenquadrat</h1>
+			<p><img style="margin: 0 10px 5px 15px; float: right; border: 0px solid #ddd;" 
+			src="https://www.sfs-witikon.ch/images/Q20-5x5.png" alt="Quadrat 5x5" width="200" height="200" title="Beispiel Zahlenschachbrett; zum Spielen in linker Spalte «Anzahl Zahlen» und «Quadratgrösse» wählen, dann auf «Start» klicken" /></p>
+			<p>Auf einem farbigen &laquo;<span style="color: rgb(255,155,0);">P</span><span style="color: rgb(60,60,255);">a</span><span style="color: rgb(255,30,30);">t</span><span style="color: rgb(0,128,0);">c</span><span style="color: rgb(190,60,220);">h</span><span style="color: rgb(0,220,0);">w</span><span style="color: rgb(250,205,40);">o</span><span style="color: rgb(60,205,50);">r</span><span style="color: rgb(50,50,255);">k</span>-Teppich&raquo; befinden sich alle Zahlen von 1 bis 100.
+			Ihre Auf&shy;gabe ist es, alle Zahlen der Reihe nach aufsteigend anzuklicken.
+			Am Schluss sehen Sie die Zeit, die Sie daf&uuml;r gebraucht haben.</p>
+			<p>Auf der linken Seite haben Sie folgende Ein&shy;stell- und Kon&shy;troll&shy;m&ouml;g&shy;lich&shy;kei&shy;ten:</p>
+			<p><ul>
+			<li>Anstatt 100 k&ouml;nnen Sie bei &laquo;Anzahl Zahlen&raquo; eine andere Ober&shy;gren&shy;ze ein&shy;stel&shy;len.</li>
+			<li>Die &laquo;Quadratgr&ouml;sse&raquo; k&ouml;nnen Sie ebenfalls ver&auml;ndern.</li>
+			<li>Durch Klicken auf &laquo;Start&raquo; wird das Zahlenquadrat angezeigt, und es beginnt die Zeit zu laufen.</li>
+			<li>Im blauen Timer-Feld wird Ihnen die Zeit angezeigt, 
+				die Sie bisher bis zur zuletzt ge&shy;fun&shy;de&shy;nen Zahl be&shy;n&ouml;&shy;tigt haben.</li>
+			<li>Falls ein Warnsignal ert&ouml;nt, haben Sie sich in der Reihenfolge vertippt. Bei &laquo;n&auml;chste Zahl&raquo; sehen Sie, welche Zahl Sie im Eifer &uuml;bersehen haben und jetzt kli&shy;cken sollen.</li>
+			<li>Sie k&ouml;nnen das Spiel jederzeit abbrechen und neu starten mit &laquo;Neustart bei 1&raquo;.
+			Dabei bleibt der Zah&shy;len&shy;tep&shy;pich der&shy;sel&shy;be.</li>
+			<li>Oder Sie lassen mit &laquo;neues Quadrat&raquo; ein neues Quadrat generieren.</li>
+			<li>Schliesslich zeigt ein Klicken auf &laquo;Tipp&raquo;, 
+				wie das Qua&shy;dr&auml;t&shy;chen oder das Recht&shy;eck der n&auml;chs&shy;ten Zahl aus&shy;sieht, 
+				wenn Sie es nicht sel&shy;ber ent&shy;de&shy;cken.</li>
+			</ul></p>
+			<p>St&ouml;ren Sie die unterschiedlichen Zellengr&ouml;ssen?
+			Dann w&auml;hlen Sie eine Quadratzahl (z.&thinsp;B. 64) und entsprechend die Qua&shy;drat&shy;gr&ouml;s&shy;se 
+			(z.&thinsp;B. 8&times;8)!</p>
+			<p>Mit [F5] (&bdquo;Refresh&rdquo;) kommen Sie jederzeit auf diese Einstiegsseite zur&uuml;ck.</p>
+			<p>Signalt&ouml;ne f&uuml;r Reihenfolgefehler bzw. Serien-Ende aus-/einschalten:</p>
+			<table style="margin:0; font-weight:normal;">
+			<tr><td>
+			<ul>
+			<li><i>Firefox:</i> [Ctrl]+M (&bdquo;Mute&ldquo;) <i>oder</i> in Tab-Reiter rechtsklicken &rarr; &laquo;Tab stummschalten&raquo;</li>
+			<li><i>Google Chrome:</i> in Tab-Reiter rechtsklicken &rarr; &laquo;Website stummschalten&raquo;</li>
+			<li><i>Edge:</i> in Tab-Reiter rechtsklicken &rarr; &laquo;Tab stummschalten&raquo;
+			<li><i>Internet Explorer:</i> direkt in Windows Taskleiste &rarr; Speakers auf 0% schieben</li>
+			</ul>
+			</td>
+			<td style="vertical-align:top; width:270px; margin:0 0 0 2em; border:0; padding:0;">
+			<img style="vertical-align:top; margin:0 0 0 2em; border:0; padding:0; width:241; height:76;" src="images/Tabreiter.png" alt="Tab-Reiter" title="Tab-Reiter" /></td>
+			</tr></table></p>
+			<p style="font-weight: normal;">F&uuml;r mathematisch Interessierte:
+			<br />je mehr Zahlen Sie in ein Quadrat einer bestimmten Gr&ouml;sse f&uuml;llen,
+			desto weniger &laquo;Luft&raquo; bleibt f&uuml;r grosse Teile, z.&thinsp;B.:</p>
+			<p style="font-weight: normal;">
+			50 Zahlen in einem 10&times;10-Quadrat verteilen sich auf
+			20 <img src="images/1x1.png" alt="1x1" style="vertical-align:baseline;" title="1&times;1" />&thinsp;,
+			10 <img src="images/2x1.png" alt="2x1" style="vertical-align:baseline;" title="2&times;1" />&thinsp;,
+			10 <img src="images/1x2.png" alt="1x2" style="vertical-align:baseline;" title="1&times;2" /> und
+			10 <img src="images/2x2.png" alt="2x2" style="vertical-align:baseline;" title="2&times;2" />&thinsp;;
+			<br />70 Zahlen in einem 10&times;10-Quadrat verteilen sich auf
+			52 <img src="images/1x1.png" alt="1x1" style="vertical-align:baseline;" title="1&times;1" />&thinsp;,
+			6  <img src="images/2x1.png" alt="2x1" style="vertical-align:baseline;" title="2&times;1" />&thinsp;,
+			6  <img src="images/1x2.png" alt="1x2" style="vertical-align:baseline;" title="1&times;2" /> und
+			6  <img src="images/2x2.png" alt="2x2" style="vertical-align:baseline;" title="2&times;2" />&thinsp;;
+			<br />90 Zahlen in einem 10&times;10-Quadrat verteilen sich auf
+			84 <img src="images/1x1.png" alt="1x1" style="vertical-align:baseline;" title="1&times;1" />&thinsp;,
+			2  <img src="images/2x1.png" alt="2x1" style="vertical-align:baseline;" title="2&times;1" />&thinsp;,
+			2  <img src="images/1x2.png" alt="1x2" style="vertical-align:baseline;" title="1&times;2" /> und
+			2  <img src="images/2x2.png" alt="2x2" style="vertical-align:baseline;" title="2&times;2" />&thinsp;;
+			<br />und f&uuml;r 100 Zahlen in einem 10&times;10-Quadrat bleiben logischerweise genau 
+			100 <img src="images/1x1.png" alt="1x1" style="vertical-align:baseline;" title="1&times;1" /> und keine grossen Teile.</p>
+			<p style="font-weight: normal;">Letztere Variante ist die einfachste, da man so nicht durch unterschiedlich grosse Felder zus&auml;tzlich abgelenkt wird.
+			<br />Die Aufteilung kann leicht variieren, wenn die Zufallspositionierung der grossen Teile nicht auf Anhieb gelingt.</p>
+			<p style="color: blue;">Viel Erfolg!</p>
+			<p style="font-size:small; margin-top:1em; font-weight:400;">&copy; 2020 www.sfs-witikon.ch<br />
+			Designed &amp; programmed by J&#x1F642;RG</p>
+			</div>
+			<p id="comment2" style="margin: 0; color: blue;"></p>
+			</td>
+		</tr>
+	</table>
+	<script>titeln3()</script>
+	</body>
+	</html>
