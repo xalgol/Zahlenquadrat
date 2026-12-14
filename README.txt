@@ -1,0 +1,1 @@
+In a square of n numbers (you may choose 4<n<401) of varying colours and fonts and display sizes for each number, click all the numbers from 1 to n in sequence. Wrong sequence is alarmed by a short audio. You will get the total time used and the mean time per number.
